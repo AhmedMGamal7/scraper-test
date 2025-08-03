@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Target Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-target"></i> Target Tracker</h1>
+            <p class="subtitle">Track your daily and monthly progress</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Daily Target Section -->
+            <section class="card daily-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-day"></i> Daily Target</h2>
+                    <div class="date-display" id="currentDate"></div>
+                </div>
+                
+                <div class="target-info">
+                    <div class="target-item">
+                        <label>GA Target:</label>
+                        <span class="target-value">6</span>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <div class="input-group">
+                        <label for="gaInput">GA Progress:</label>
+                        <div class="input-controls">
+                            <input type="number" id="gaInput" min="0" max="20" value="0" step="0.1">
+                            <button id="updateDaily" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Update
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar-container">
+                        <div class="progress-label">
+                            <span>Progress: <span id="dailyProgress">0</span>/6</span>
+                            <span id="dailyPercentage">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="dailyProgressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-indicator" id="dailyStatus">
+                    <i class="fas fa-clock"></i> Not Started
+                </div>
+            </section>
+
+            <!-- Monthly Target Section -->
+            <section class="card monthly-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Monthly Target</h2>
+                    <div class="month-display" id="currentMonth"></div>
+                </div>
+                
+                <div class="target-info">
+                    <div class="target-item">
+                        <label>GA Monthly Target:</label>
+                        <span class="target-value" id="monthlyTarget">180</span>
+                        <small>(6 × 30 days)</small>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-bar-container">
+                        <div class="progress-label">
+                            <span>Progress: <span id="monthlyProgress">0</span>/<span id="monthlyTargetDisplay">180</span></span>
+                            <span id="monthlyPercentage">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="monthlyProgressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="monthly-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-chart-line"></i>
+                        <div>
+                            <span class="stat-label">Daily Average</span>
+                            <span class="stat-value" id="dailyAverage">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-calendar-check"></i>
+                        <div>
+                            <span class="stat-label">Days Completed</span>
+                            <span class="stat-value" id="daysCompleted">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-fire"></i>
+                        <div>
+                            <span class="stat-label">Current Streak</span>
+                            <span class="stat-value" id="currentStreak">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="card history-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Recent History</h2>
+                    <button id="clearHistory" class="btn btn-secondary">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="no-data">No data yet. Start tracking your progress!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
